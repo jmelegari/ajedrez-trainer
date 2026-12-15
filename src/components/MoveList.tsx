@@ -15,8 +15,16 @@ interface MoveListProps {
 export function MoveList({ moves, shownPly, onSelectPly, classifications }: MoveListProps) {
   const activeRef = useRef<HTMLButtonElement>(null)
 
+  // Keep the current move visible by scrolling the list's own box only. scrollIntoView would
+  // also scroll the page, which on phones (list below the board) drags the board off screen.
   useEffect(() => {
-    activeRef.current?.scrollIntoView({ block: 'nearest' })
+    const item = activeRef.current
+    const box = item?.closest<HTMLElement>('[data-move-scroll]')
+    if (!item || !box) return
+    const itemBox = item.getBoundingClientRect()
+    const listBox = box.getBoundingClientRect()
+    if (itemBox.top < listBox.top) box.scrollTop -= listBox.top - itemBox.top
+    else if (itemBox.bottom > listBox.bottom) box.scrollTop += itemBox.bottom - listBox.bottom
   }, [shownPly, moves.length])
 
   if (moves.length === 0) {

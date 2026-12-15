@@ -375,7 +375,7 @@ export default function App() {
               report ? 'max-h-80' : 'max-lg:max-h-64'
             }`}
           >
-            <div className="flex-1 overflow-y-auto">
+            <div className="flex-1 overflow-y-auto" data-move-scroll>
               <MoveList
                 moves={moves}
                 shownPly={shownPly}
