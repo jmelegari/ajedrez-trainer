@@ -243,10 +243,11 @@ export default function App() {
     <div className="min-h-screen">
       {/* Above the new-game dialog, so "Progreso" is reachable before starting a game. */}
       <header className="relative z-[60] border-b border-white/5 bg-stone-900">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-          <div className="flex items-center gap-6">
-            <h1 className="text-lg font-bold tracking-tight text-stone-100">
-              <span className="mr-2 text-amber-200">♞</span>Ajedrez Trainer
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:px-6">
+          <div className="flex items-center gap-2 sm:gap-6">
+            <h1 className="text-lg font-bold tracking-tight whitespace-nowrap text-stone-100" title="Ajedrez Trainer">
+              <span className="text-amber-200 sm:mr-2">♞</span>
+              <span className="hidden sm:inline">Ajedrez Trainer</span>
             </h1>
             <nav className="flex gap-1 text-sm">
               <NavTab active={page === 'play'} onClick={() => setPage('play')}>Jugar</NavTab>
@@ -264,7 +265,7 @@ export default function App() {
               </span>
             )}
             <span
-              className="rounded-full bg-amber-200/10 px-3 py-1 font-semibold text-amber-200"
+              className="rounded-full bg-amber-200/10 px-3 py-1 font-semibold whitespace-nowrap text-amber-200"
               title={`${profile.games} partidas contra el bot · ${profile.wins} ganadas, ${profile.draws} tablas, ${profile.losses} perdidas`}
             >
               ELO {profile.rating} · {profile.totalPoints.toLocaleString('es-AR')} pts
@@ -286,7 +287,7 @@ export default function App() {
           onReset={resetProgress}
         />
       ) : (
-      <main className="mx-auto grid max-w-6xl gap-6 px-6 py-6 lg:grid-cols-[auto_minmax(300px,360px)] lg:items-start">
+      <main className="mx-auto grid max-w-6xl gap-4 px-3 py-4 sm:gap-6 sm:px-6 sm:py-6 lg:grid-cols-[auto_minmax(300px,360px)] lg:items-start">
         <section className="mx-auto w-[min(92vw,calc(100vh-170px),680px)]">
           {bar(top)}
           <div className="flex gap-2">
@@ -305,13 +306,17 @@ export default function App() {
           </div>
           {bar(bottom)}
           {report && <AnalysisTimeline analysis={report} shownPly={shownPly} onSelectPly={goToPly} you={you} />}
-          {report && <AnalysisSummary analysis={report} names={sideNames} />}
+          {report && (
+            <div className="max-lg:hidden">
+              <AnalysisSummary analysis={report} names={sideNames} />
+            </div>
+          )}
         </section>
 
         {/* During play the panel matches the board height; the analysis view is taller and scrolls with the page. */}
         <aside className={`flex flex-col gap-4 ${report ? '' : 'lg:h-[min(calc(100vh-90px),760px)]'}`}>
           <div
-            className={`rounded-xl p-4 ring-1 ${
+            className={`rounded-xl p-4 ring-1 max-lg:-order-2 ${
               status.isOver ? 'bg-amber-200/10 ring-amber-200/40' : 'bg-stone-900 ring-white/5'
             }`}
           >
@@ -366,8 +371,8 @@ export default function App() {
           )}
 
           <div
-            className={`flex min-h-48 flex-1 flex-col overflow-hidden rounded-xl bg-stone-900 ring-1 ring-white/5 ${
-              report ? 'max-h-80' : ''
+            className={`flex min-h-36 flex-1 flex-col overflow-hidden rounded-xl bg-stone-900 ring-1 ring-white/5 lg:min-h-48 ${
+              report ? 'max-h-80' : 'max-lg:max-h-64'
             }`}
           >
             <div className="flex-1 overflow-y-auto">
@@ -386,7 +391,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2 max-lg:-order-1">
             <ActionButton onClick={() => setDialogOpen(true)} primary>Nueva partida</ActionButton>
             <ActionButton onClick={undo} disabled={!canUndo}>
               Deshacer
@@ -399,11 +404,17 @@ export default function App() {
               {copied ? '¡PGN copiado!' : 'Copiar PGN'}
             </ActionButton>
           </div>
+
+          {report && (
+            <div className="lg:hidden">
+              <AnalysisSummary analysis={report} names={sideNames} />
+            </div>
+          )}
         </aside>
       </main>
       )}
 
-      <footer className="mx-auto max-w-6xl px-6 pt-2 pb-8 text-xs text-stone-500">
+      <footer className="mx-auto max-w-6xl px-3 pt-2 pb-8 sm:px-6 text-xs text-stone-500">
         Motor de ajedrez: <FooterLink href="https://github.com/official-stockfish/Stockfish">Stockfish</FooterLink> 19
         (versión web <FooterLink href="https://github.com/nmrugg/stockfish.js">stockfish.js</FooterLink>), software libre bajo
         licencia <FooterLink href={`${import.meta.env.BASE_URL}stockfish/COPYING.txt`}>GPL-3.0</FooterLink>. · Código de

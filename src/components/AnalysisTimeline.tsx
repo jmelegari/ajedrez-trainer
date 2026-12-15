@@ -28,7 +28,6 @@ export function AnalysisTimeline({ analysis, shownPly, onSelectPly, you }: Analy
   const plies = analysis.moves.map((m) => m.ply)
   const prevError = [...plies].reverse().find((p) => p < shownPly && isError(p))
   const nextError = plies.find((p) => p > shownPly && isError(p))
-  const errorWord = you ? 'error tuyo' : 'error'
 
   return (
     <div className="mt-3 rounded-xl bg-stone-900 p-3 ring-1 ring-white/5">
@@ -45,13 +44,13 @@ export function AnalysisTimeline({ analysis, shownPly, onSelectPly, you }: Analy
             Jugada {shownPly} de {total}
           </p>
           {move && info ? (
-            <p className="truncate font-semibold text-stone-100">
+            <p className="leading-tight font-semibold text-stone-100 sm:truncate">
               <span className="font-mono text-stone-400">
                 {Math.ceil(move.ply / 2)}
                 {move.color === 'w' ? '.' : '...'}
               </span>{' '}
               <span className="font-mono">{move.san}</span>{' '}
-              <span className={info.text}>
+              <span className={`${info.text} max-sm:block`}>
                 {info.symbol} {info.label}
               </span>
             </p>
@@ -99,17 +98,17 @@ export function AnalysisTimeline({ analysis, shownPly, onSelectPly, you }: Analy
           type="button"
           disabled={prevError === undefined}
           onClick={() => prevError !== undefined && onSelectPly(prevError)}
-          className="rounded-lg bg-stone-800 px-3 py-1.5 text-sm text-stone-200 transition hover:bg-stone-700 disabled:opacity-35"
+          className="rounded-lg bg-stone-800 px-2 py-1.5 text-sm text-stone-200 transition hover:bg-stone-700 disabled:opacity-35"
         >
-          ← {errorWord[0].toUpperCase() + errorWord.slice(1)} anterior
+          ← Error {you && <span className="max-sm:hidden">tuyo </span>}anterior
         </button>
         <button
           type="button"
           disabled={nextError === undefined}
           onClick={() => nextError !== undefined && onSelectPly(nextError)}
-          className="rounded-lg bg-stone-800 px-3 py-1.5 text-sm text-stone-200 transition hover:bg-stone-700 disabled:opacity-35"
+          className="rounded-lg bg-stone-800 px-2 py-1.5 text-sm text-stone-200 transition hover:bg-stone-700 disabled:opacity-35"
         >
-          Siguiente {errorWord} →
+          Siguiente error {you && <span className="max-sm:hidden">tuyo </span>}→
         </button>
       </div>
     </div>
@@ -132,8 +131,8 @@ function ArrowButton(props: {
       onClick={props.onClick}
       className={`flex shrink-0 items-center justify-center rounded-lg transition disabled:opacity-25 ${
         props.small
-          ? 'size-10 text-stone-400 hover:bg-white/10 hover:text-stone-200'
-          : 'h-12 w-14 bg-amber-200 text-stone-900 hover:bg-amber-100 disabled:bg-stone-700 disabled:text-stone-400'
+          ? 'size-9 text-stone-400 hover:bg-white/10 hover:text-stone-200 sm:size-10'
+          : 'h-12 w-12 bg-amber-200 sm:w-14 text-stone-900 hover:bg-amber-100 disabled:bg-stone-700 disabled:text-stone-400'
       }`}
     >
       <svg

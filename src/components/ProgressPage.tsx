@@ -75,9 +75,9 @@ export function ProgressPage({ games, loaded, profile, onReview, onPlay, onReset
   const maxPer10 = Math.max(1, ...stats.phases.map((p) => p.per10))
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-6 py-6">
+    <main className="mx-auto max-w-6xl space-y-4 px-3 py-4 sm:space-y-6 sm:px-6 sm:py-6">
       {/* KPI row */}
-      <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <Tile label="Tu ELO">
           <p className="text-5xl font-bold text-stone-100">{profile.rating}</p>
           <p className={`mt-1 text-sm font-medium ${ratingDelta >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
@@ -213,8 +213,47 @@ export function ProgressPage({ games, loaded, profile, onReview, onPlay, onReset
         </ul>
       </Card>
 
-      <Card title="Historial" subtitle="Hacé clic en una partida para repasarla con el análisis">
-        <div className="max-h-[28rem] overflow-y-auto">
+      <Card title="Historial" subtitle="Elegí una partida para repasarla con el análisis">
+        {/* Phones: one compact row per game. */}
+        <ul className="max-h-[28rem] divide-y divide-white/5 overflow-y-auto sm:hidden">
+          {[...games].reverse().map((g) => {
+            const delta = g.ratingAfter - g.ratingBefore
+            return (
+              <li key={g.id}>
+                <button
+                  type="button"
+                  onClick={() => onReview(g)}
+                  className="flex w-full items-center gap-3 py-2.5 text-left text-sm tabular-nums active:bg-white/5"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span
+                      className={`font-medium ${
+                        g.outcome === 'win' ? 'text-emerald-400' : g.outcome === 'loss' ? 'text-red-400' : 'text-stone-300'
+                      }`}
+                    >
+                      {g.outcome === 'win' ? '✓ ' : g.outcome === 'loss' ? '✗ ' : '= '}
+                      {OUTCOME_SHORT[g.outcome]}
+                    </span>
+                    <span className="text-stone-400"> · Nivel {g.level} · {g.humanColor === 'w' ? 'Blancas' : 'Negras'}</span>
+                    <span className="block text-xs text-stone-500">
+                      {formatDate(g.endedAt)} · {Math.ceil(g.sans.length / 2)} {Math.ceil(g.sans.length / 2) === 1 ? 'jugada' : 'jugadas'}
+                      {g.analysis && ` · ${g.analysis.accuracy.toFixed(1)}% · ${g.analysis.points} pts`}
+                    </span>
+                  </span>
+                  <span className="text-right text-stone-300">
+                    {g.ratingAfter}
+                    <span className={`block text-xs ${delta >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                      {delta >= 0 ? '+' : ''}
+                      {delta}
+                    </span>
+                  </span>
+                  <span className="text-stone-500" aria-hidden>›</span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+        <div className="max-h-[28rem] overflow-y-auto max-sm:hidden">
           <table className="w-full text-sm">
             <thead className="sticky top-0 bg-stone-900">
               <tr className="text-left text-xs text-stone-400">

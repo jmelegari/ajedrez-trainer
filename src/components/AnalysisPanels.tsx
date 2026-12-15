@@ -86,7 +86,7 @@ export function AnalysisSummary({ analysis, names }: AnalysisSummaryProps) {
           <tr>
             <td className="pb-3 text-stone-400">Precisión</td>
             {sides.map((c) => (
-              <td key={c} className="pb-3 text-center text-2xl font-bold text-stone-100">
+              <td key={c} className="pb-3 text-center text-xl font-bold text-stone-100 sm:text-2xl">
                 {analysis.accuracy[c].toFixed(1)}
                 <span className="text-sm font-normal text-stone-400">%</span>
               </td>
